@@ -1,0 +1,13 @@
+[Unit]
+Description=Audio Spectrum & Synced Lyrics WebSocket Service for Plasma Wave Widget
+After=graphical-session.target pipewire-pulse.service
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/.local/share/wave-lyrics-widget/server.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

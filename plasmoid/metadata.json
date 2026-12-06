@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "odeka1"
+            }
+        ],
+        "Category": "Multimedia",
+        "Description": "Transparent KDE Plasma 6 top-bar audio spectrum visualizer with synced lyrics and media controls",
+        "EnabledByDefault": true,
+        "Icon": "media-playback-start",
+        "Id": "org.custom.wavebar",
+        "License": "GPL-2.0+",
+        "Name": "Wave Lyrics",
+        "Version": "1.0.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
