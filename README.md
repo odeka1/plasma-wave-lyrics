@@ -2,6 +2,16 @@
 
 A lightweight, transparent KDE Plasma 6 panel widget that combines a real-time 24-bar PipeWire audio spectrum visualizer, synced LRC lyrics with vertical roll transitions, and a full MPRIS2 media controller popup.
 
+## Preview
+
+**Media Player Popup and Panel Bar**
+
+![Media Player Popup and Panel Bar](assets/media-popup.jpg)
+
+**Top Panel Integration**
+
+![Desktop Top Panel Integration](assets/desktop-preview.jpg)
+
 ## Features
 
 - **Real-time 24-band audio spectrum**: Captures the active default PipeWire output monitor via `parec` and computes 24 logarithmically spaced FFT frequency bands with asymmetric attack/decay smoothing and adaptive gain control.
