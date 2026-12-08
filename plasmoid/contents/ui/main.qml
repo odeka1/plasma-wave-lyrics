@@ -8,11 +8,23 @@ PlasmoidItem {
     id: root
 
     readonly property int barCount: 24
-    readonly property int barWidth: 2
-    readonly property int barSpacing: 2
+    readonly property int barWidth: Math.max(1, Plasmoid.configuration.barWidth)
+    readonly property int barSpacing: Math.max(1, Plasmoid.configuration.barSpacing)
     readonly property int waveGroupWidth: barCount * barWidth + (barCount - 1) * barSpacing
-    readonly property int fixedPillWidth: 340
+    readonly property bool showLyrics: Plasmoid.configuration.showLyrics
+    readonly property bool transparentBg: Plasmoid.configuration.transparentBg
     readonly property int horizPad: 10
+    readonly property int fixedPillWidth: showLyrics
+        ? Math.max(waveGroupWidth + horizPad * 2 + 40, Plasmoid.configuration.pillWidth)
+        : (waveGroupWidth + horizPad * 2)
+    readonly property color accentColor: parseBarColor(Plasmoid.configuration.barColor)
+
+    function parseBarColor(val) {
+        if (typeof val === "string" && /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(val.trim())) {
+            return Qt.color(val.trim())
+        }
+        return Qt.color("#a4c3ff")
+    }
 
     property var bars: [
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -44,7 +56,7 @@ PlasmoidItem {
         var parts = []
         if (trackArtist.length > 0) parts.push(trackArtist)
         if (lyricText.length > 0) parts.push("♪ " + lyricText)
-        parts.push(i18n("Bấm để mở trình điều khiển nhạc"))
+        parts.push(i18n("Click to open media controls"))
         return parts.join("\n")
     }
 
@@ -78,7 +90,7 @@ PlasmoidItem {
 
     WebSocket {
         id: ws
-        url: "ws://127.0.0.1:41923"
+        url: "ws://127.0.0.1:" + Plasmoid.configuration.wsPort
         active: true
 
         onTextMessageReceived: function(message) {
@@ -155,10 +167,23 @@ PlasmoidItem {
             id: pill
             anchors.fill: parent
             radius: 7
-            color: (pillHover.hovered || root.expanded)
-                ? Qt.rgba(236 / 255, 239 / 255, 244 / 255, 0.08)
-                : "transparent"
-            border.width: 0
+            color: {
+                if (!root.transparentBg) {
+                    return Qt.rgba(10 / 255, 31 / 255, 48 / 255, 0.88)
+                }
+                return (pillHover.hovered || root.expanded)
+                    ? Qt.rgba(236 / 255, 239 / 255, 244 / 255, 0.08)
+                    : "transparent"
+            }
+            border.width: root.transparentBg ? 0 : 1
+            border.color: {
+                if (root.transparentBg) {
+                    return "transparent"
+                }
+                return (pillHover.hovered || root.expanded)
+                    ? Qt.rgba(root.accentColor.r, root.accentColor.g, root.accentColor.b, 0.40)
+                    : Qt.rgba(8 / 255, 20 / 255, 32 / 255, 0.92)
+            }
             clip: true
 
             Behavior on color {
@@ -174,7 +199,10 @@ PlasmoidItem {
                 Item {
                     id: lyricSlot
                     height: parent.height
-                    width: Math.max(0, root.fixedPillWidth - root.horizPad * 2 - root.waveGroupWidth)
+                    visible: root.showLyrics
+                    width: root.showLyrics
+                        ? Math.max(0, root.fixedPillWidth - root.horizPad * 2 - root.waveGroupWidth)
+                        : 0
                     clip: true
 
                     LyricLine {
@@ -183,6 +211,7 @@ PlasmoidItem {
                         anchors.right: parent.right
                         anchors.rightMargin: 10
                         height: parent.height
+                        fontSize: Plasmoid.configuration.lyricFontSize
                         isPlaying: root.isPlaying
                     }
 
@@ -192,6 +221,7 @@ PlasmoidItem {
                         anchors.right: parent.right
                         anchors.rightMargin: 10
                         height: parent.height
+                        fontSize: Plasmoid.configuration.lyricFontSize
                         isPlaying: root.isPlaying
                     }
 
@@ -245,9 +275,9 @@ PlasmoidItem {
                                     height: Math.max(2, Math.round(val * parent.height))
                                     radius: 1
                                     color: Qt.rgba(
-                                        164 / 255,
-                                        195 / 255,
-                                        255 / 255,
+                                        root.accentColor.r,
+                                        root.accentColor.g,
+                                        root.accentColor.b,
                                         root.isPlaying ? 0.96 : (val > 0.03 ? 0.85 : 0.42)
                                     )
                                 }

@@ -6,14 +6,16 @@
                 "Name": "odeka1"
             }
         ],
+        "BugReportUrl": "https://github.com/odeka1/plasma-wave-lyrics/issues",
         "Category": "Multimedia",
-        "Description": "Transparent KDE Plasma 6 top-bar audio spectrum visualizer with synced lyrics and media controls",
+        "Description": "Transparent KDE Plasma 6 panel audio spectrum visualizer with synced LRC lyrics and media controls",
         "EnabledByDefault": true,
         "Icon": "media-playback-start",
         "Id": "org.custom.wavebar",
         "License": "GPL-2.0+",
         "Name": "Wave Lyrics",
-        "Version": "1.0.0"
+        "Version": "1.1.0",
+        "Website": "https://github.com/odeka1/plasma-wave-lyrics"
     },
     "X-Plasma-API-Minimum-Version": "6.0"
 }

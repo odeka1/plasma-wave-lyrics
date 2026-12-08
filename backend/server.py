@@ -30,7 +30,7 @@ gi.require_version("Gio", "2.0")
 from gi.repository import Gio, GLib  # noqa: E402
 
 HOST = "127.0.0.1"
-PORT = 41923
+PORT = int(os.environ.get("WAVE_LYRICS_PORT", "41923"))
 
 SAMPLE_RATE = 44100
 FFT_SIZE = 2048
@@ -971,8 +971,8 @@ class WaveLyricsServer:
             elapsed = time.monotonic() - t0
             await asyncio.sleep(max(0.002, interval - elapsed))
 
-    async def run(self) -> None:
-        server = await asyncio.start_server(self.handle_connection, HOST, PORT, reuse_address=True)
+    async def run(self, port: int = PORT) -> None:
+        server = await asyncio.start_server(self.handle_connection, HOST, port, reuse_address=True)
         stop_event = asyncio.Event()
 
         def _handle_sig() -> None:
@@ -993,7 +993,12 @@ class WaveLyricsServer:
 
 
 def main() -> None:
-    asyncio.run(WaveLyricsServer().run())
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Wave Lyrics WebSocket backend")
+    parser.add_argument("--port", type=int, default=PORT, help="WebSocket listen port")
+    args = parser.parse_args()
+    asyncio.run(WaveLyricsServer().run(port=args.port))
 
 
 if __name__ == "__main__":

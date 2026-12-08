@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+
+  <group name="General">
+    <entry name="pillWidth" type="Int">
+      <default>340</default>
+    </entry>
+    <entry name="showLyrics" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="lyricFontSize" type="Int">
+      <default>12</default>
+    </entry>
+    <entry name="barWidth" type="Int">
+      <default>2</default>
+    </entry>
+    <entry name="barSpacing" type="Int">
+      <default>2</default>
+    </entry>
+    <entry name="barColor" type="String">
+      <default>#a4c3ff</default>
+    </entry>
+    <entry name="transparentBg" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="wsPort" type="Int">
+      <default>41923</default>
+    </entry>
+  </group>
+</kcfg>

@@ -43,7 +43,7 @@ Item {
 
         PlasmaComponents.Label {
             Layout.alignment: Qt.AlignHCenter
-            text: i18n("Không có trình phát nhạc đang chạy")
+            text: i18n("No active media player")
             opacity: 0.72
         }
     }
@@ -143,7 +143,7 @@ Item {
 
                 PlasmaComponents.Label {
                     Layout.fillWidth: true
-                    text: popupRoot.widgetRoot.trackTitle || i18n("Không có tiêu đề")
+                    text: popupRoot.widgetRoot.trackTitle || i18n("Unknown title")
                     font.pixelSize: 14
                     font.bold: true
                     maximumLineCount: 2
@@ -176,7 +176,7 @@ Item {
             visible: popupRoot.widgetRoot.lyricText.length > 0
             implicitHeight: lyricPreview.implicitHeight + 10
             radius: 6
-            color: Qt.rgba(164 / 255, 195 / 255, 255 / 255, 0.10)
+            color: Qt.rgba(popupRoot.widgetRoot.accentColor.r, popupRoot.widgetRoot.accentColor.g, popupRoot.widgetRoot.accentColor.b, 0.12)
 
             PlasmaComponents.Label {
                 id: lyricPreview
@@ -186,7 +186,7 @@ Item {
                 anchors.leftMargin: 10
                 anchors.rightMargin: 10
                 text: "♪  " + popupRoot.widgetRoot.lyricText
-                color: "#a4c3ff"
+                color: popupRoot.widgetRoot.accentColor
                 font.pixelSize: 11
                 elide: Text.ElideRight
                 horizontalAlignment: Text.AlignHCenter

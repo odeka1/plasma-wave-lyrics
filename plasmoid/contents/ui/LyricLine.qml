@@ -6,6 +6,7 @@ Item {
 
     property string text: ""
     property bool isPlaying: true
+    property int fontSize: 12
     property real rollY: 0
     property real lineOpacity: 0
 
@@ -30,7 +31,7 @@ Item {
         text: rootLine.text
         opacity: rootLine.lineOpacity * (rootLine.isPlaying ? 0.96 : 0.68)
         color: Kirigami.Theme.textColor
-        font.pixelSize: 12
+        font.pixelSize: rootLine.fontSize
         font.weight: Font.Medium
         elide: Text.ElideRight
         verticalAlignment: Text.AlignVCenter
